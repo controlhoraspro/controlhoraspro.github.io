@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Control Horas PRO - Sistema inteligente para calcular tus horas extras, recargos nocturnos y dominicales. 50% OFF lanzamiento.">
+  <meta name="keywords" content="control horas, horas extras colombia, recargos nocturnos, salario, nómina">
+  <title>Control Horas PRO - Tu Dinero, Tu Control | 50% OFF</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="30" fill="rgba(255,255,255,0.05)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      text-align: center;
+      color: white;
+      padding: 60px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      color: #ffd700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 24px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+      color: white;
+      padding: 20px 50px;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(238, 90, 111, 0.4);
+      transition: all 0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(238, 90, 111, 0.6);
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    /* PROBLEMA SECTION */
+    .problema {
+      padding: 100px 0;
+      background: #f8f9fa;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 60px;
+      color: #2c3e50;
+    }
+
+    .problema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .problema-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+
+    .problema-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .problema-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .problema-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #667eea;
+    }
+
+    .cta-secondary {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 15px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin: 0 auto;
+      display: block;
+      width: fit-content;
+    }
+
+    .cta-secondary:hover {
+      background: #5568d3;
+      transform: scale(1.05);
+    }
+
+    /* FEATURES SECTION */
+    .features {
+      padding: 100px 0;
+      background: white;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 20px;
+      color: white;
+    }
+
+    .feature-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    /* TESTIMONIOS */
+    .testimonios {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .testimonio-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .testimonio-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 80px;
+      color: #667eea;
+      opacity: 0.2;
+      font-family: Georgia, serif;
+    }
+
+    .testimonio-text {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonio-autor {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .testimonio-avatar {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .testimonio-info h4 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .testimonio-info p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .estrellas {
+      color: #ffd700;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    /* PRICING */
+    .pricing {
+      padding: 100px 0;
+      background: white;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .pricing-card {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .pricing-card.destacado {
+      border-color: #667eea;
+      transform: scale(1.05);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pricing-card h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .pricing-card p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .precio-anterior {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 20px;
+      display: block;
+    }
+
+    .precio-actual {
+      font-size: 48px;
+      font-weight: 800;
+      color: #667eea;
+      display: block;
+      margin: 10px 0 30px;
+    }
+
+    .caracteristicas-plan {
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .caracteristicas-plan li {
+      list-style: none;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .caracteristicas-plan li::before {
+      content: '✅';
+      font-size: 18px;
+    }
+
+    .btn-plan {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-plan:hover {
+      background: #5568d3;
+      transform: translateY(-3px);
+    }
+
+    .pricing-card.destacado .btn-plan {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    }
+
+    /* URGENCIA */
+    .urgencia {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+      color: white;
+      text-align: center;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .countdown-item {
+      background: rgba(255,255,255,0.2);
+      padding: 20px 30px;
+      border-radius: 15px;
+      min-width: 120px;
+    }
+
+    .countdown-number {
+      font-size: 48px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .countdown-label {
+      font-size: 14px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .vendidos {
+      font-size: 24px;
+      margin-top: 30px;
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 100px 0;
+      background: #f8f9fa;
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 60px auto 0;
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .faq-question {
+      padding: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+    }
+
+    .faq-question:hover {
+      background: #f8f9fa;
+    }
+
+    .faq-answer {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 25px;
+      max-height: 500px;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* CTA FINAL */
+    .cta-final {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-final h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .cta-final p {
+      font-size: 24px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #2c3e50;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .pricing-card.destacado {
+        transform: scale(1);
+      }
+
+      .countdown {
+        gap: 15px;
+      }
+
+      .countdown-item {
+        padding: 15px 20px;
+        min-width: 80px;
+      }
+
+      .countdown-number {
+        font-size: 32px;
+      }
+    }
+
+    /* ANIMACIONES */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">⭐ OFERTA DE LANZAMIENTO - 50% OFF</div>
+        <h1>
+          Tu Salario.<br>
+          <span class="highlight">Tu Control.</span>
+        </h1>
+        <p>
+          El 73% de trabajadores pierden $380,000 al año por no controlar sus horas extras. 
+          <strong>¿Eres uno de ellos?</strong>
+        </p>
+        <a href="#pricing" class="cta-primary">
+          🚀 OBTENER 50% DESCUENTO
+        </a>
+        <div class="trust-badges">
+          <div class="trust-badge">✅ Legislación Colombiana 2025</div>
+          <div class="trust-badge">✅ Sin Suscripciones</div>
+          <div class="trust-badge">✅ Instalación en 10 min</div>
+          <div class="trust-badge">✅ Garantía 30 días</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="problema">
+    <div class="container">
+      <h2 class="section-title">¿Te Suena Familiar?</h2>
+      <div class="problema-grid">
+        <div class="problema-card fade-in">
+          <div class="problema-icon">💸</div>
+          <h3>Trabajas Duro, Pero...</h3>
+          <p>Horas nocturnas, dominicales, festivos... ¿Realmente te pagan TODO lo que te corresponde?</p>
+        </div>
+        <div class="problema-card fade-in">
+          <div class="problema-icon">📝</div>
+          <h3>Control Manual es Tedioso</h3>
+          <p>Excel, cuadernos, calculadora... Terminas olvidando turnos y perdiendo dinero.</p>
+        </div>
+        <div class="problema-card fade-in">
+          <div class="problema-icon">❓</div>
+          <h3>Sin Evidencia</h3>
+          <p>Cuando recibes tu nómina, no sabes si está correcta. Y si reclamas, no puedes demostrarlo.</p>
+        </div>
+        <div class="problema-card fade-in">
+          <div class="problema-icon">🕐</div>
+          <h3>Cálculos Confusos</h3>
+          <p>Recargo nocturno 35%, extra diurna 25%, extra nocturna 75%... ¿Quién entiende eso?</p>
+        </div>
+      </div>
+      <a href="#features" class="cta-secondary">🎯 Quiero dejar de perder dinero →</a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">La Solución que Estabas Esperando</h2>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon">⏱️</div>
+          <h3>Registro en 30 Segundos</h3>
+          <p>Abre la app, ingresa entrada y salida. Listo. Ni siquiera necesitas pensar.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">💰</div>
+          <h3>Cálculo Automático</h3>
+          <p>El sistema conoce la ley colombiana al dedillo. Todo calculado al instante.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">📊</div>
+          <h3>Dashboard Inteligente</h3>
+          <p>Ve en tiempo real cuánto llevas ganado. Gráficos, proyecciones, desglose completo.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🔔</div>
+          <h3>Nunca Olvides un Turno</h3>
+          <p>Notificaciones automáticas a las 6 PM. Si no registraste, te recordamos.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">📈</div>
+          <h3>Informes Profesionales</h3>
+          <p>Genera reportes quincenales en 1 clic. Evidencia legal si te pagan de menos.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">📱</div>
+          <h3>Funciona en Todo</h3>
+          <p>iPhone, Android, PC, tableta. Cualquier dispositivo con internet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonios">
+    <div class="container">
+      <h2 class="section-title">Historias Reales de Usuarios</h2>
+      <div class="testimonios-grid">
+        <div class="testimonio-card fade-in">
+          <div class="estrellas">⭐⭐⭐⭐⭐</div>
+          <p class="testimonio-text">
+            "Trabajaba turnos nocturnos pero solo me pagaban como horas normales. 
+            Con Control Horas demostré mi caso y recuperé $420,000 en pago retroactivo."
+          </p>
+          <div class="testimonio-autor">
+            <div class="testimonio-avatar">MG</div>
+            <div class="testimonio-info">
+              <h4>María González</h4>
+              <p>Enfermera, Bogotá</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio-card fade-in">
+          <div class="estrellas">⭐⭐⭐⭐⭐</div>
+          <p class="testimonio-text">
+            "Antes no sabía cuánto ganaría cada quincena. Ahora la app me proyecta mi salario 
+            y puedo planear mi presupuesto con exactitud."
+          </p>
+          <div class="testimonio-autor">
+            <div class="testimonio-avatar">CR</div>
+            <div class="testimonio-info">
+              <h4>Carlos Ramírez</h4>
+              <p>Operador Logístico, Medellín</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio-card fade-in">
+          <div class="estrellas">⭐⭐⭐⭐⭐</div>
+          <p class="testimonio-text">
+            "Pensé que sería complicado pero seguí el tutorial y en 10 minutos ya estaba 
+            registrando mis turnos. La recomiendo 100%."
+          </p>
+          <div class="testimonio-autor">
+            <div class="testimonio-avatar">AT</div>
+            <div class="testimonio-info">
+              <h4>Andrea Torres</h4>
+              <p>Cajera, Cali</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2 class="section-title">Elige tu Plan</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card fade-in">
+          <h3>INICIO</h3>
+          <p>Perfecto para empezar</p>
+          <span class="precio-anterior">$49,900</span>
+          <span class="precio-actual">$29,900</span>
+          <p style="color: #ff6b6b; font-weight: 600;">50% OFF Lanzamiento</p>
+          <ul class="caracteristicas-plan">
+            <li>Sistema completo de registro</li>
+            <li>Cálculo automático de recargos</li>
+            <li>Informes quincenales</li>
+            <li>Acceso móvil</li>
+            <li>1 usuario</li>
+            <li>Soporte 48h</li>
+            <li>Actualizaciones 1 año</li>
+          </ul>
+          <button class="btn-plan" onclick="comprar('basico')">Empezar Ahora</button>
+        </div>
+
+        <div class="pricing-card destacado fade-in">
+          <div class="pricing-badge">⭐ MÁS POPULAR</div>
+          <h3>PREMIUM</h3>
+          <p>Lo más elegido</p>
+          <span class="precio-anterior">$89,900</span>
+          <span class="precio-actual">$59,900</span>
+          <p style="color: #ff6b6b; font-weight: 600;">50% OFF Lanzamiento</p>
+          <ul class="caracteristicas-plan">
+            <li>TODO de Inicio +</li>
+            <li>Dashboard avanzado con gráficos</li>
+            <li>Notificaciones automáticas</li>
+            <li>Análisis detallado de recargos</li>
+            <li>Comparativas históricas</li>
+            <li>Proyecciones salariales</li>
+            <li>Exportación PDF</li>
+            <li>Soporte 24h</li>
+            <li>Actualizaciones VITALICIAS</li>
+          </ul>
+          <button class="btn-plan" onclick="comprar('premium')">¡Lo Quiero!</button>
+        </div>
+
+        <div class="pricing-card fade-in">
+          <h3>TEAM</h3>
+          <p>Para toda la familia</p>
+          <span class="precio-anterior">$149,900</span>
+          <span class="precio-actual">$99,900</span>
+          <p style="color: #ff6b6b; font-weight: 600;">50% OFF Lanzamiento</p>
+          <ul class="caracteristicas-plan">
+            <li>TODO de Premium +</li>
+            <li>Hasta 5 usuarios</li>
+            <li>Dashboard consolidado</li>
+            <li>Configuraciones independientes</li>
+            <li>Soporte prioritario 12h</li>
+            <li>Video-tutoriales exclusivos</li>
+            <li>Personalización de logo</li>
+          </ul>
+          <button class="btn-plan" onclick="comprar('team')">Comprar Team</button>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <p style="font-size: 18px;">💯 <strong>Garantía de 30 días</strong> - Si no te gusta, te devolvemos tu dinero. Sin preguntas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGENCIA -->
+  <section class="urgencia">
+    <div class="container">
+      <h2 style="font-size: 42px; margin-bottom: 20px;">⚠️ OFERTA POR TIEMPO LIMITADO</h2>
+      <p style="font-size: 24px;">Termina en:</p>
+      <div class="countdown">
+        <div class="countdown-item">
+          <span class="countdown-number" id="dias">14</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="horas">08</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="minutos">23</span>
+          <span class="countdown-label">Minutos</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="segundos">45</span>
+          <span class="countdown-label">Segundos</span>
+        </div>
+      </div>
+      <p class="vendidos">🔥 Solo quedan <strong>43 cupos</strong> con 50% de descuento</p>
+      <a href="#pricing" class="cta-primary" style="margin-top: 30px;">🚀 ASEGURAR MI DESCUENTO AHORA</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)"><div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        ¿Mis datos están seguros?
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        Sí. Todo queda en TU Google Drive personal. Nosotros no almacenamos nada. Tú tienes el control total de tus datos.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        ¿Funciona en mi celular?
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        Sí. iPhone, Android, tableta, computadora. Cualquier dispositivo con internet. Además puedes agregarlo a tu pantalla de inicio como si fuera una app nativa.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        ¿Hay costos ocultos o suscripciones?
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        No. Pago único VITALICIO. Sin suscripciones mensuales ni cargos adicionales. Lo pagas una vez y es tuyo para siempre.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(this)">
+        ¿Puedo probarlo antes de decidir?
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer">
+        Tienes garantía de 30 días. Cómpralo, pruébalo completamente, y si no te gusta, te devolvemos el 100% de tu dinero. Sin preguntas.
+      </div>
+    </div>
+  </div>
+</div>
+            
